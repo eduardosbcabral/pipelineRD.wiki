@@ -13,7 +13,7 @@ PipelineRD has some dependencies such as:
 - Fluent Validation: to add a validator to the pipeline and use it to implement the fail fast principle.
 - Serilog: to log a possible pipeline error.
 
-You will need to configure the pipeline using the extension method `IServiceCollection.UsePipelineRD` and it's child methods, allow you to register the type of cache that you will use, the dependency injection of all pipeline services and the documentation that will be generated after each run.
+You will need to configure the pipeline using the extension method `IServiceCollection.UsePipelineRD`. It's action methods allow you to register the type of cache that you will use, the dependency injection of all pipeline services and the documentation that will be generated after each run.
 
 #### Initial configuration
 ```csharp 
