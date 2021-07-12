@@ -63,7 +63,7 @@ services.UsePipelineRD(x =>
 ```
 
 #### Inner documentation configuration
-The library brings a built in visual html documentation of the pipelines implemented in your application. To use this option, you will have to implement the interface `IPipelineBuilder` and write the pipeline in a method inside it. It is necessary because we use reflection to find all pipeline builders and execute it's methods in runtime to generate the source html files.
+The library brings a built in visual diagram html documentation of the pipelines implemented in your application. To use this option, you will have to implement the interface `IPipelineBuilder` and write the pipeline in a method inside it. It is necessary because we use reflection to find all pipeline builders and execute it's methods in runtime to generate the source html files.
 
 You can choose to save in a folder path, or integrate with the static files server from .NET Core like the example.
 
