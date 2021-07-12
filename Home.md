@@ -71,7 +71,6 @@ The html files are a simple index.html with some javascript and css files.
 ```csharp 
 services.UsePipelineRD(x => 
 {
-    
     x.UseDocumentation(x =>
     {
         // localhost:{PORT}/docs (If you use the static files server)
