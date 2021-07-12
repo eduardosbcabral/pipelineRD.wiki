@@ -83,3 +83,6 @@ services.UsePipelineRD(x =>
     });
 });
 ```
+
+Example of the sample project pipeline diagram <br/>
+<img src="https://user-images.githubusercontent.com/29133996/125226668-dec80b80-e2a7-11eb-81aa-dea74ee4e45c.png" width="400" height="600" />
