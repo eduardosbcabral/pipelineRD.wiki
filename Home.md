@@ -41,10 +41,10 @@ services.UsePipelineRD(x =>
 });
 ```
 
-### Inner pipeline services configuration
+#### Inner pipeline services configuration
 If you prefer, the library contains a built in automatic service injection to the .NET dependency container. You can choose individually which service type to inject. Of course, you can choose to inject all of them at the same time.
 
-All services will be injected with the lifetime scoped, but the validators, that are singleton.
+All services will be injected with the lifetime scoped, but the validators are singleton.
 ```csharp 
 services.UsePipelineRD(x => 
 {
