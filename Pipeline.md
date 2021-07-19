@@ -1,3 +1,4 @@
+## Instantiating the pipeline
 We can choose between some options to use the Pipeline class.
 
 - You can call directly in the constructor using dependency injection.
