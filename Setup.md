@@ -1,5 +1,3 @@
-## Setup
-
 Install the package via NuGet first:
 `Install-Package PipelineRD`
 
