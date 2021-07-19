@@ -23,3 +23,8 @@ PipelineInitializer.Initialize();
 // With external request key
 PipelineInitializer.Initialize(requestKey);
 ```
+
+- But if you really need to see the real implementation it is possible to use like this
+```csharp
+new Pipeline(serviceProvider, optionalRequestKey);
+```
