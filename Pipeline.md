@@ -1,6 +1,6 @@
 We can choose between some options to use the Pipeline class.
 
-- You can call directly in the constructor using dependency injection. By using this you cannot use a requestKey when executing the pipeline, if you need this it is better to use the option below `IPipelineInitializer`.
+- You can call directly in the constructor using dependency injection. By using this you cannot use a request key when executing the pipeline, if you need this it is better to use the option below `IPipelineInitializer`.
 ```csharp
 public PipelineExample(IPipeline<ContextExample> pipeline)
 {
