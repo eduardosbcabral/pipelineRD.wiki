@@ -1,4 +1,4 @@
-**PipelineRD** is a library that implements the chain of responsability pattern and brings to you many features to make your code more resilient, readable and easier to maintain.
+**PipelineRD** is a library that implements the chain of responsability pattern and brings to you many features to make your code more resilient, readable and easier to maintain. Supports `netstandard2.0` and `netstandard2.1`.
 
 This library is an improved version of the [PipelineR](https://github.com/gambarra/PipelineR), refactored and better to use it.
 
