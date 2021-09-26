@@ -84,4 +84,5 @@ services.UsePipelineRD(x =>
 ```
 
 Example of the sample project pipeline diagram <br/>
-<img src="https://user-images.githubusercontent.com/29133996/125226668-dec80b80-e2a7-11eb-81aa-dea74ee4e45c.png" width="400" height="600" />
+
+<img src="https://user-images.githubusercontent.com/29133996/134798108-34443259-1b1e-406c-b6c9-1e87ff4ae480.png" width="800" height="700" />
