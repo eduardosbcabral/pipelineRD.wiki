@@ -53,7 +53,6 @@ services.UsePipelineRD(x =>
         x.InjectContexts();
         x.InjectSteps();
         x.InjectPipelines();
-        x.InjectRequestValidators();
         x.InjectPipelineInitializers();
         x.InjectPipelineBuilders();
         // Or all
