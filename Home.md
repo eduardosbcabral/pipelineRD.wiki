@@ -151,3 +151,35 @@ Method that handles the abortion of the pipeline. It will be used when you want 
 
 #### `Finish(result, statusCode)`
 Method that handles the ending of the pipeline. It will be used when you want to end the execution and return a result. It is used together with the return keyword.
+
+#### Examples
+
+Simple sync request step
+```csharp
+public class SimpleCustomStep : RequestStep<CustomContext>, ISimpleCustomStep 
+{
+    public override RequestStepResult HandleRequest()
+    {
+        Console.WriteLine("SimpleCustomStep");
+        // ...
+        return this.Next();
+    }
+}
+
+public interface ISimpleCustomStep : IRequestStep<CustomContext> { }
+```
+
+Simple async request step
+```csharp
+public class SimpleCustomStep : AsyncRequestStep<CustomContext>, ISimpleCustomStep 
+{
+    public override async Task<RequestStepResult> HandleRequest()
+    {
+        Console.WriteLine("SimpleCustomStep");
+        // ...
+        return this.Next();
+    }
+}
+
+public interface ISimpleCustomStep : IAsyncRequestStep<CustomContext> { }
+```
