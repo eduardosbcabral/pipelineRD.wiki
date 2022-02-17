@@ -133,8 +133,7 @@ var result = await Pipeline
 ```
 
 ### Context
-
-
+It is a shared model between the pipeline steps. You can use to share variables. It needs to implement the abstract class `BaseContext`.
 
 ### Steps
 You can define a step by extending the classes `RequestStep<TContext>` or `AsyncRequestStep<TContext>` and implementing either `IRequestStep` or `IAsyncRequestStep` depending of the step type.
