@@ -88,17 +88,24 @@ Example of the sample project pipeline diagram <br/>
 
 ## Usage
 
+### Pipeline Initialization
 You can either use by dependency injection `IPipeline` or directly instanciation `Pipeline`. The way you build the pipeline is using fluent methods.
 
-The available methods are:
+### The available methods are:
 
-### `AddNext<IStep>` or `AddNext(IStep)`
+#### `AddNext<IStep>` or `AddNext(IStep)`
 Method that will add a new step in to the pipeline. It will handle a step that implements the interface `IStep`, either being the default `IRequestStep` or `IAsyncRequestStep`.
 
-### `When(x: BaseContext => {})`
+#### `When(x: BaseContext => {})`
 Method that proceeds the method `AddNext`. It will receive a lambda that handles the context object of the pipeline and you can create conditions to execute the step defined previously.
 
-## Examples
+#### `AddRollback<IStep>` or `AddRollback(IStep)`
+Method that will add a rollback step in to the pipeline. It will handle a step that implements the interface `IStep`, either being the default `IRollbackRequestStep` or `IAsyncRollbackRequestStep`.
+
+#### `Execute(model)`
+Method that will start the execution of the pipeline. It receives a object that can be of any type and will be used by the pipeline step as the main model.
+
+#### Examples
 Simple one step pipeline initialization
 ```csharp
 var result = await Pipeline
