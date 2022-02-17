@@ -85,3 +85,33 @@ services.UsePipelineRD(x =>
 Example of the sample project pipeline diagram <br/>
 
 <img src="https://user-images.githubusercontent.com/29133996/134798108-34443259-1b1e-406c-b6c9-1e87ff4ae480.png" width="800" height="700" />
+
+## Usage
+
+You can either use by dependency injection `IPipeline` or directly instanciation `Pipeline`. The way you build the pipeline is using fluent methods.
+
+Simple one step pipeline initialization
+```csharp
+var result = await Pipeline
+    .AddNext<ICustomStep>()
+    .Execute(model);
+```
+
+Multiple steps pipeline initialization
+```csharp
+var result = await Pipeline
+    .AddNext<ICustomOneStep>()
+    .AddNext<ICustomTwoStep>()
+    .Execute(model);
+```
+
+Multiple conditional steps pipeline initialization
+```csharp
+var result = await Pipeline
+    .AddNext<ICustomOneStep>()
+    .AddNext<ICustomTwoStep>()
+      .When(b => b.Id == "testOne")
+    .AddNext<ICustomTwoStep>()
+      .When(b => b.Id == "testTwo")
+    .Execute(model);
+```
