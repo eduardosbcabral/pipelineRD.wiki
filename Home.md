@@ -131,3 +131,24 @@ var result = await Pipeline
       .When(b => b.Id == "testTwo")
     .Execute(model);
 ```
+
+### Context
+
+
+
+### Steps
+You can define a step by extending the classes `RequestStep<TContext>` or `AsyncRequestStep<TContext>` and implementing either `IRequestStep` or `IAsyncRequestStep` depending of the step type.
+
+### The available base methods are:
+
+#### `Request<ModelType>`
+Method that returns the sent model configured in the `Execute` method when initializing the pipeline.
+
+#### `Next()`
+Method that handles the advance of the pipeline. It will be used when you want to proceed to the next step.
+
+#### `Abort(RequestError)`
+Method that handles the abortion of the pipeline. It will be used when you want to abort the execution. It is used together with the return keyword and receives the object `RequestError`.
+
+#### `Finish(result, statusCode)`
+Method that handles the ending of the pipeline. It will be used when you want to end the execution and return a result. It is used together with the return keyword.
