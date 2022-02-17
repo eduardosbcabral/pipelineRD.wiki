@@ -208,3 +208,27 @@ public class SimpleCustomStep : AsyncRequestStep<CustomContext>, ISimpleCustomSt
 
 public interface ISimpleCustomStep : IAsyncRequestStep<CustomContext> { }
 ```
+
+Request step with finish
+```csharp
+public class SimpleCustomStep : AsyncRequestStep<CustomContext>, ISimpleCustomStep 
+{
+    public override async Task<RequestStepResult> HandleRequest()
+    {
+        var model = this.Request<ModelType>();
+        Console.WriteLine("SimpleCustomStep");
+        // ...
+
+        if(model.type == "inactive") 
+        {
+            var error = new RequestError("Inactive");
+            return this.Abort(error, HttpStatusCode.BadRequest);
+        }
+        
+        var result = new CustomResultModel();
+        return this.Finish(result, HttpStatusCode.OK);
+    }
+}
+
+public interface ISimpleCustomStep : IAsyncRequestStep<CustomContext> { }
+```
