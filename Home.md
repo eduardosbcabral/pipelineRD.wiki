@@ -90,6 +90,15 @@ Example of the sample project pipeline diagram <br/>
 
 You can either use by dependency injection `IPipeline` or directly instanciation `Pipeline`. The way you build the pipeline is using fluent methods.
 
+The available methods are:
+
+### `AddNext<IStep>` or `AddNext(IStep)`
+Method that will add a new step in to the pipeline. It will handle a step that implements the interface `IStep`, either being the default `IRequestStep` or `IAsyncRequestStep`.
+
+### `When(x: BaseContext => {})`
+Method that proceeds the method `AddNext`. It will receive a lambda that handles the context object of the pipeline and you can create conditions to execute the step defined previously.
+
+## Examples
 Simple one step pipeline initialization
 ```csharp
 var result = await Pipeline
