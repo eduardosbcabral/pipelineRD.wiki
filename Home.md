@@ -196,7 +196,11 @@ public class SimpleCustomStep : AsyncRequestStep<CustomContext>, ISimpleCustomSt
         Console.WriteLine("SimpleCustomStep");
         // ...
 
-        if(model.type == "inactive") {
+        if(model.type == "inactive") 
+        {
+            var error = new RequestError("Inactive");
+            return this.Abort(error, HttpStatusCode.BadRequest);
+        }
 
         return this.Next();
     }
