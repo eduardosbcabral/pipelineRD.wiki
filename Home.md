@@ -9,9 +9,10 @@ Install the package via NuGet first:
 
 PipelineRD has some dependencies such as:
 - Polly: used to implement the retry policy to the steps.
-- DiagramBuilder: custom library made by us to help the building of the visual documentation using [Mermaid-JS](https://github.com/mermaid-js/mermaid), a markdown diagramming and chart tool.
-- Fluent Validation: to add a validator to the pipeline and use it to implement the fail fast principle.
 - Serilog: to log a possible pipeline error.
+
+PipelineRD has only one dependency:
+- Fluent Validation: to add a validator to the pipeline and use it to implement the fail fast principle.
 
 You will need to configure the pipeline using the extension method `IServiceCollection.UsePipelineRD`. It's action methods allow you to register the type of cache that you will use, the dependency injection of all pipeline services and the documentation that will be generated after each run.
 
