@@ -35,9 +35,11 @@ For now, the usage of cache is obrigatory, because the pipeline uses it to go ba
 ```csharp 
 services.UsePipelineRD(x => 
 {
-    x.UseCacheInMemory(new MemoryCacheSettings());
-    // Or
-    x.UseCacheInRedis(new RedisCacheSettings());
+    x.SetupCache(new PipelineRDCacheSettings()
+    {
+        KeyPreffix = "pipelinerdsample",
+        TTLInMinutes = 5
+    });
 });
 ```
 
@@ -51,40 +53,13 @@ services.UsePipelineRD(x =>
     x.AddPipelineServices(x =>
     {
         x.InjectContexts();
-        x.InjectSteps();
+        x.InjectHandlers();
         x.InjectPipelines();
-        x.InjectPipelineInitializers();
-        x.InjectPipelineBuilders();
         // Or all
         x.InjectAll();
     });
 });
 ```
-
-#### Inner documentation configuration
-The library brings a built in visual diagram html documentation of the pipelines implemented in your application. To use this option, you will have to implement the interface `IPipelineBuilder` and write the pipeline code in a method inside it. It is necessary because we use reflection to find all pipeline builders and execute it's methods in runtime to generate the source html files. You can check an example of this in the sample project.
-
-You can choose to save in a folder path, or integrate with the static files server from .NET Core like the example.
-
-The html files are a simple index.html with some javascript and css files.
-```csharp 
-services.UsePipelineRD(x => 
-{
-    x.UseDocumentation(x =>
-    {
-        // localhost:{PORT}/docs (If you use the static files server)
-        var path = Path.Combine(Environment.ContentRootPath, "wwwroot", "docs");
-        x.UsePath(path);
-
-        // Or a normal directory.
-        x.UsePath(@"C:\dev\docs");
-    });
-});
-```
-
-Example of the sample project pipeline diagram <br/>
-
-<img src="https://user-images.githubusercontent.com/29133996/134798108-34443259-1b1e-406c-b6c9-1e87ff4ae480.png" width="800" height="700" />
 
 ## Usage
 
@@ -93,14 +68,11 @@ You can either use by dependency injection `IPipeline` or directly instanciation
 
 ### The available methods are:
 
-#### `AddNext<IStep>` or `AddNext(IStep)`
-Method that will add a new step in to the pipeline. It will handle a step that implements the interface `IStep`, either being the default `IRequestStep` or `IAsyncRequestStep`.
+#### `WithHandler<Handler>` or `WithHandler(Handler)`
+Method that will add a new handler in to the pipeline. It will handle a step that implements the inherits the class `Handler<,>`.
 
 #### `When(x: BaseContext => {})`
-Method that proceeds the method `AddNext`. It will receive a lambda that handles the context object of the pipeline and you can create conditions to execute the step defined previously.
-
-#### `AddRollback<IStep>` or `AddRollback(IStep)`
-Method that will add a rollback step in to the pipeline. It will handle a step that implements the interface `IStep`, either being the default `IRollbackRequestStep` or `IAsyncRollbackRequestStep`.
+Method that proceeds the method `WithHandler`. It will receive a lambda that handles the context object of the pipeline and you can create conditions to execute the handler defined previously.
 
 #### `Execute(model)`
 Method that will start the execution of the pipeline. It receives a object that can be of any type and will be used by the pipeline step as the main model.
@@ -109,25 +81,25 @@ Method that will start the execution of the pipeline. It receives a object that 
 Simple one step pipeline initialization
 ```csharp
 var result = await Pipeline
-    .AddNext<ICustomStep>()
+    .WithHandler<CustomHandler>()
     .Execute(model);
 ```
 
 Multiple steps pipeline initialization
 ```csharp
 var result = await Pipeline
-    .AddNext<ICustomOneStep>()
-    .AddNext<ICustomTwoStep>()
+    .WithHandler<CustomOneHandler>()
+    .WithHandler<CustomTwoHandler>()
     .Execute(model);
 ```
 
 Multiple conditional steps pipeline initialization
 ```csharp
 var result = await Pipeline
-    .AddNext<ICustomOneStep>()
-    .AddNext<ICustomTwoStep>()
+    .WithHandler<CustomOneHandler>()
+    .WithHandler<CustomTwoHandler>()
       .When(b => b.Id == "testOne")
-    .AddNext<ICustomTwoStep>()
+    .WithHandler<CustomTwoHandler>()
       .When(b => b.Id == "testTwo")
     .Execute(model);
 ```
@@ -136,18 +108,15 @@ var result = await Pipeline
 It is a shared model between the pipeline steps. You can use to share variables. It needs to implement the abstract class `BaseContext`.
 
 ### Steps
-You can define a step by extending the classes `RequestStep<TContext>` or `AsyncRequestStep<TContext>` and implementing either `IRequestStep` or `IAsyncRequestStep` depending of the step type.
+You can define a handler by inheriting the classe `Handler<TContext, TRequest>`.
 
 ### The available base methods are:
 
-#### `Request<ModelType>`
-Method that returns the sent model configured in the `Execute` method when initializing the pipeline.
+#### `Proceed()`
+Method that handles the advance of the pipeline. It will be used when you want to proceed to the next handler.
 
-#### `Next()`
-Method that handles the advance of the pipeline. It will be used when you want to proceed to the next step.
-
-#### `Abort(RequestError)`
-Method that handles the abortion of the pipeline. It will be used when you want to abort the execution. It is used together with the return keyword and receives the object `RequestError`.
+#### `Abort(HandlerError)`
+Method that handles the abortion of the pipeline. It will be used when you want to abort the execution. It is used together with the return keyword and receives the object `HandlerError`.
 
 #### `Finish(result, statusCode)`
 Method that handles the ending of the pipeline. It will be used when you want to end the execution and return a result. It is used together with the return keyword.
@@ -156,79 +125,54 @@ Method that handles the ending of the pipeline. It will be used when you want to
 
 Simple sync request step
 ```csharp
-public class SimpleCustomStep : RequestStep<CustomContext>, ISimpleCustomStep 
+public class SimpleCustomHandler : Handler<CustomContext, RequestModel>
 {
-    public override RequestStepResult HandleRequest()
+    public override Task<HandlerResult> Handle(RequestModel request)
     {
-        var model = this.Request<ModelType>();
-        Console.WriteLine("SimpleCustomStep");
+        Console.WriteLine("SimpleCustomHandler ");
         // ...
-        return this.Next();
+        return Proceed();
     }
 }
-
-public interface ISimpleCustomStep : IRequestStep<CustomContext> { }
-```
-
-Simple async request step
-```csharp
-public class SimpleCustomStep : AsyncRequestStep<CustomContext>, ISimpleCustomStep 
-{
-    public override async Task<RequestStepResult> HandleRequest()
-    {
-        var model = this.Request<ModelType>();
-        Console.WriteLine("SimpleCustomStep");
-        // ...
-        return this.Next();
-    }
-}
-
-public interface ISimpleCustomStep : IAsyncRequestStep<CustomContext> { }
 ```
 
 Request step with abort
 ```csharp
-public class SimpleCustomStep : AsyncRequestStep<CustomContext>, ISimpleCustomStep 
+public class SimpleCustomHandler : Handler<CustomContext, RequestModel>
 {
-    public override async Task<RequestStepResult> HandleRequest()
+    public override Task<HandlerResult> Handle(RequestModel request)
     {
-        var model = this.Request<ModelType>();
-        Console.WriteLine("SimpleCustomStep");
+        Console.WriteLine("SimpleCustomHandler ");
         // ...
 
         if(model.type == "inactive") 
         {
-            var error = new RequestError("Inactive");
-            return this.Abort(error, HttpStatusCode.BadRequest);
+            var error = new HandlerError("Inactive");
+            return Abort(error, HttpStatusCode.BadRequest);
         }
 
-        return this.Next();
+        return Proceed();
     }
 }
-
-public interface ISimpleCustomStep : IAsyncRequestStep<CustomContext> { }
 ```
 
 Request step with finish
 ```csharp
-public class SimpleCustomStep : AsyncRequestStep<CustomContext>, ISimpleCustomStep 
+public class SimpleCustomHandler :  : Handler<CustomContext, RequestModel>
 {
-    public override async Task<RequestStepResult> HandleRequest()
+    public override Task<HandlerResult> Handle(RequestModel request)
     {
-        var model = this.Request<ModelType>();
-        Console.WriteLine("SimpleCustomStep");
+        Console.WriteLine("SimpleCustomHandler");
         // ...
 
-        if(model.type == "inactive") 
+        if (model.type == "inactive") 
         {
-            var error = new RequestError("Inactive");
-            return this.Abort(error, HttpStatusCode.BadRequest);
+            var error = new HandlerError("Inactive");
+            return Abort(error, HttpStatusCode.BadRequest);
         }
         
         var result = new CustomResultModel();
-        return this.Finish(result, HttpStatusCode.OK);
+        return Finish(result, HttpStatusCode.OK);
     }
 }
-
-public interface ISimpleCustomStep : IAsyncRequestStep<CustomContext> { }
 ```
